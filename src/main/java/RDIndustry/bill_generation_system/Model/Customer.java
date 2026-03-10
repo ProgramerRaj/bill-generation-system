@@ -1,6 +1,7 @@
 package RDIndustry.bill_generation_system.Model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 
 import java.util.List;
 
@@ -22,7 +23,18 @@ public class Customer {
     @OneToMany(mappedBy = "customer",cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     private List<Bill> bills;
 
+    @Column(name = "mail_id")
+    private String mailId;
+
     //getter/setter
+
+    public String getMailId() {
+        return mailId;
+    }
+
+    public void setMailId(String mailId) {
+        this.mailId = mailId;
+    }
 
     public int getId() {
         return id;

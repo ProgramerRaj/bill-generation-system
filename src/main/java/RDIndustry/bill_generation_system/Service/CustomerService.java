@@ -29,6 +29,7 @@ public class CustomerService {
         Customer customer = new Customer();
         customer.setName(request.getCusName());
         customer.setPhoneNo(request.getPhoneNo());
+        customer.setMailId(request.getMailId());
         customer.setAddress(request.getAddress());
 
         customerRepo.save(customer);

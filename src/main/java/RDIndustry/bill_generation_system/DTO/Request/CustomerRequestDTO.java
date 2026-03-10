@@ -1,5 +1,6 @@
 package RDIndustry.bill_generation_system.DTO.Request;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 
@@ -14,6 +15,18 @@ public class CustomerRequestDTO {
 
     @NotBlank(message = "Customer address required")
     private String address;
+
+    @NotBlank(message = "Customer mail required")
+    @Email(message = "Invalid email format")
+    private String mailId;
+
+    public String getMailId() {
+        return mailId;
+    }
+
+    public void setMailId(String mailId) {
+        this.mailId = mailId;
+    }
 
     public String getCusName() {
         return cusName;
